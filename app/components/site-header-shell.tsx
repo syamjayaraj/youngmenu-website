@@ -8,12 +8,14 @@ import { CurrencyProvider, CurrencySelector } from "@/app/components/currency-se
 import { MobileNav } from "@/app/components/mobile-nav";
 
 const baseNavItems = [
+  { href: "/open-manager", label: "Sign in" },
   { href: "/features", label: "Features" },
   { href: "/contact", label: "Contact" },
   { href: "/blog", label: "Blog" },
 ];
 
 const managerNavItems = [
+  { href: "/open-manager", label: "Sign in" },
   { href: "/features", label: "Features" },
   { href: "/youngmenu-manager#pricing", label: "Pricing" },
   { href: "/contact", label: "Contact" },

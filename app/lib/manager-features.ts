@@ -28,7 +28,7 @@ export const keyFeatures: KeyFeature[] = [
   {
     icon: "₹",
     title: "Payments & Billing",
-    desc: "Counter payments, track dues, generate receipts, and share via WhatsApp.",
+    desc: "Record counter payments, track dues, and review itemized receipts.",
   },
   {
     icon: "✦",
@@ -71,7 +71,7 @@ export const deepFeatures: DeepFeature[] = [
       "Menu search with categories and modifiers",
       "Orders flow to kitchen display instantly",
       "Cart with cash, UPI, and card payments",
-      "Confirm and print receipts from the counter",
+      "Confirm and review receipts from the counter",
     ],
     image: "/assets/youngmenu-ss-phone-tab.png",
     alt: "YoungMenu Manager Counter POS on tablet and phone",
@@ -122,15 +122,15 @@ export const deepFeatures: DeepFeature[] = [
     reverse: true,
   },
   {
-    kicker: "Administration",
-    title: "Manage business data from one settings hub.",
+    kicker: "Administration & Print Hubs",
+    title: "Manage staff, outlets, and kitchen printers from one hub.",
     description:
-      "Owners and managers maintain menus, staff roles, outlet profile, and reports without leaving the app — built for calm oversight during busy service.",
+      "Owners and managers configure GST & discount caps, switch outlets, grant role permissions, set fast counter PINs, and pair thermal kitchen printers across mobile, tablet, and desktop web.",
     points: [
-      "Menu and modifier catalogue management",
-      "Staff roles, permissions, and devices",
-      "Business profile and operating hours",
-      "Reports and exports for owners",
+      "Multi-outlet switching with per-store role permissions",
+      "Manager PIN approvals for refunds, voids & custom discounts",
+      "Paired 58mm/80mm ESC/POS kitchen & billing print hubs",
+      "Z-Close financial reports, CSV export & security audit log",
     ],
     image: "/assets/youngmenu-ss-phone-tab.png",
     alt: "YoungMenu Manager settings and administration",

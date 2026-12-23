@@ -7,7 +7,7 @@ import { YOUNGMENU_USER_APP_COMING_SOON } from "@/app/lib/product-status";
 
 const options: { mode: AppMode; label: string; shortLabel: string }[] = [
   { mode: "manager", label: "YoungMenu Manager", shortLabel: "Manager" },
-  { mode: "users", label: "YoungMenu", shortLabel: "YoungMenu" },
+  { mode: "users", label: "YoungMenu Store", shortLabel: "Store" },
 ];
 
 type AppSwitcherProps = {

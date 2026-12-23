@@ -14,10 +14,12 @@ function isCmsAsset(src: string): boolean {
 /** Next/Image for Strapi media — skips optimizer for CMS host (reliable in local dev). */
 export function CmsImage(props: ImageProps) {
   const src = typeof props.src === "string" ? props.src : "";
+  const { alt, ...imageProps } = props;
 
   return (
     <Image
-      {...props}
+      {...imageProps}
+      alt={alt}
       unoptimized={src ? isCmsAsset(src) : props.unoptimized}
     />
   );

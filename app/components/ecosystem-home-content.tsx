@@ -8,25 +8,25 @@ import { TextLinkArrow } from "@/app/components/text-link-arrow";
 import { TestimonialsMarquee } from "@/app/components/testimonials-marquee";
 
 const stats = [
-  { value: "100+", label: "Active businesses" },
-  { value: "50K+", label: "Users" },
-  { value: "2", label: "Apps" },
+  { value: "7", label: "Business types" },
+  { value: "1", label: "Connected workspace" },
+  { value: "App + web", label: "Direct customer ordering" },
 ];
 
 const managerPoints = [
-  "Counter POS and billing workflow",
-  "Kitchen display and order queue",
-  "Staff role management and permissions",
-  "Business analytics and sales reports",
-  "Menu and modifier management",
-  "Multi-outlet ready architecture",
+  "Counter POS, Waiter & Billing across mobile, tablet & web",
+  "Live Kitchen Display & paired thermal KOT/Bill printer hubs",
+  "Multi-store staff roles, quick PIN switch & granular permissions",
+  "GST Day-Close Z-reports, expenses & inventory controls",
+  "Menu, modifiers & service-period availability",
+  "Custom cake/catering quotations & fulfillment schedule",
 ];
 
 const customerPoints = [
-  "Book orders from your phone",
-  "Live order status and updates",
-  "Digital receipts and order history",
-  "Stay connected with your favourite places",
+  "Order direct in the native app or browser storefront",
+  "Verified Phone OTP checkout & saved delivery addresses",
+  "Live kitchen status updates & private order tracking links",
+  "Custom celebration enquiries with itemised online quotes",
 ];
 
 const testimonials = [
@@ -71,17 +71,16 @@ export function EcosystemHomeContent() {
             <div className="site-shell relative z-10 w-full py-24 pt-32 text-center sm:pt-36">
               <p className="eyebrow-pill mx-auto mb-6">
                 <span className="eyebrow-pill__badge">New</span>
-                YoungMenu customer app coming soon
+                Manager + direct ordering
               </p>
               <h1 className="display-title mx-auto max-w-4xl text-5xl text-[#241813] sm:text-[4.4rem]">
-                The complete
+                Your food business.
                 <br />
-                food ecosystem.
+                All connected.
               </h1>
               <p className="section-heading__desc mx-auto mt-6 max-w-3xl text-base sm:text-lg">
                 YoungMenu connects restaurants, cafes, and home bakers with their
-                customers through two purpose-built apps — seamlessly integrated,
-                beautifully designed.
+                customers through one management workspace and a direct ordering storefront.
               </p>
               <div className="hero-app-actions mt-10">
                 <Link
@@ -99,14 +98,7 @@ export function EcosystemHomeContent() {
                   />
                   <span>YoungMenu Manager</span>
                 </Link>
-                <span
-                  className="framed-button coming-soon-button"
-                  data-tone="dark"
-                  aria-disabled="true"
-                >
-                  YoungMenu
-                  <span className="coming-soon-button__badge">Coming soon</span>
-                </span>
+                <Link href="/youngmenu" className="framed-button" data-tone="dark">YoungMenu Store</Link>
               </div>
               <div className="hero-stats mt-12">
                 {stats.map((item) => (
@@ -123,8 +115,8 @@ export function EcosystemHomeContent() {
             <div className="site-shell">
               <SectionHeading
                 kicker="Our products"
-                title="Two apps. One ecosystem."
-                description="YoungMenu connects food businesses and customers through two dedicated apps built to work seamlessly together."
+                title="Your team and customers, connected."
+                description="Run operations in Manager. Let customers order directly through your business’s own storefront."
               />
               <div className="ecosystem-products mt-12">
                 <article className="ecosystem-product-card paper-card">
@@ -159,7 +151,7 @@ export function EcosystemHomeContent() {
 
                 <article className="ecosystem-product-card paper-card">
                   <div className="ecosystem-product-card__media ecosystem-product-card__media--soon">
-                    <span className="ecosystem-product-card__soon-label">Coming soon</span>
+                    <span className="ecosystem-product-card__soon-label">Order in the app or browser</span>
                   </div>
                   <div className="ecosystem-product-card__body">
                     <p className="kicker">For customers</p>
@@ -170,8 +162,8 @@ export function EcosystemHomeContent() {
                       Your ordering experience, elevated.
                     </p>
                     <p className="ecosystem-product-card__desc">
-                      A personal companion for diners. Browse menus, place orders,
-                      and track status — launching soon for customers.
+                      A direct ordering app and browser storefront. Browse menus, place scheduled orders,
+                      request custom work, and track progress through private links.
                     </p>
                     <CheckList items={customerPoints} />
                     <TextLinkArrow href="/youngmenu">Learn more</TextLinkArrow>

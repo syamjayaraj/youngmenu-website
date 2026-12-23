@@ -13,7 +13,7 @@ const companyLinks = [
 const productLinks = [
   { href: "/youngmenu-manager", label: "YoungMenu Manager" },
   { href: "/youngmenu-manager/pricing", label: "Pricing" },
-  { href: null, label: "YoungMenu", note: "Coming soon" },
+  { href: "/youngmenu", label: "YoungMenu Store", note: undefined },
 ];
 
 function SocialIcon({ children, href, label }: { children: ReactNode; href: string; label: string }) {

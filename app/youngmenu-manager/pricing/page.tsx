@@ -7,7 +7,7 @@ import { PricingPageContent } from "@/app/components/pricing-page-content";
 export const metadata: Metadata = {
   title: "Pricing — YoungMenu Manager",
   description:
-    "Affordable YoungMenu Manager plans for restaurants, cafes, and home bakers. Smart, Automated, and Enterprise pricing with yearly savings and lifetime access.",
+    "YoungMenu Manager plans for restaurants, cafes, and home bakers, with direct ordering, staff workflows, and reporting.",
   alternates: {
     canonical: "/youngmenu-manager/pricing",
   },

@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   category: "Restaurant Management Software",
 
   title: {
-    default: "YoungMenu - Two Apps for Food Business and Customers",
+    default: "YoungMenu - Food Business Management and Direct Ordering",
     template: "%s | YoungMenu",
   },
   description:
-    "YoungMenu is a two-app ecosystem with YoungMenu Manager for restaurants, cafes, and home bakers, and YoungMenu for customers to browse digital menus and place orders.",
+    "YoungMenu connects business management, scheduled orders, custom quotes and customer storefronts for restaurants, cafes and home bakers.",
 
   keywords: [
     "restaurant management software",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: BASE_URL,
     siteName: "YoungMenu",
-    title: "YoungMenu - Two Apps for Food Businesses and Customers",
+    title: "YoungMenu - Food Business Management and Direct Ordering",
     description:
       "YoungMenu Manager helps food businesses run operations, while YoungMenu gives customers a smooth digital ordering experience.",
     images: [
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "YoungMenu - Two Apps for Food Businesses and Customers",
+    title: "YoungMenu - Food Business Management and Direct Ordering",
     description:
       "YoungMenu Manager for operations and YoungMenu for customers: one connected ecosystem for modern food businesses.",
     creator: "@youngmenu",

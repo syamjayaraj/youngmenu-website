@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { SiteFooter } from "@/app/components/site-footer";
 import { RevealObserver } from "@/app/components/reveal-observer";
 import { SectionHeading } from "@/app/components/section-heading";
@@ -12,10 +11,10 @@ import { PricingPageContent } from "@/app/components/pricing-page-content";
 import { deepFeatures, keyFeatures } from "@/app/lib/manager-features";
 
 const stats = [
-  { value: "100+", label: "Businesses on the platform" },
-  { value: "1M+", label: "Orders organized" },
-  { value: "Cloud", label: "Based platform" },
-  { value: "99.9%", label: "Uptime reliability" },
+  { value: "7", label: "Business presets" },
+  { value: "1", label: "Connected workspace" },
+  { value: "Web", label: "Desktop access" },
+  { value: "Live", label: "Order and kitchen updates" },
 ];
 
 const testimonials = [

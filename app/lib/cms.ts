@@ -42,6 +42,7 @@ export async function cmsFetch<T>(
   try {
     const res = await fetch(url.toString(), {
       headers,
+      signal: AbortSignal.timeout(10000),
       next: {
         revalidate: options.revalidate ?? 60,
         tags: options.tags,
@@ -49,14 +50,13 @@ export async function cmsFetch<T>(
     });
 
     if (!res.ok) {
-      const text = await res.text().catch(() => "");
-      console.error("[cms] request failed", res.status, url.toString(), text);
+      console.error("[cms] request failed", res.status, url.pathname);
       return null;
     }
 
     return (await res.json()) as T;
-  } catch (error) {
-    console.error("[cms] network error", url.toString(), error);
+  } catch {
+    console.error("[cms] network error", url.pathname);
     return null;
   }
 }
