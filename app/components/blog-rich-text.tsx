@@ -91,13 +91,12 @@ function renderBlock(block: StrapiBlock, index: number): ReactNode {
       if (!url) return null;
       const alt = block.image?.alternativeText ?? "";
       return (
-        <figure key={index} className="blog-prose__figure">
+        <figure key={index}>
           <Image
             src={url}
             alt={alt}
             width={block.image?.width ?? 1200}
             height={block.image?.height ?? 675}
-            className="blog-prose__image"
             sizes="(max-width: 768px) 100vw, 720px"
           />
           {alt ? <figcaption>{alt}</figcaption> : null}
@@ -128,17 +127,17 @@ export function BlogRichText({ content }: { content: unknown }) {
     if (/<[a-z][\s\S]*>/i.test(trimmed)) {
       return (
         <div
-          className="blog-prose"
+          className="prose"
           dangerouslySetInnerHTML={{ __html: trimmed }}
         />
       );
     }
 
-    return <div className="blog-prose whitespace-pre-wrap">{trimmed}</div>;
+    return <div className="prose whitespace-pre-wrap">{trimmed}</div>;
   }
 
   const blocks = renderBlocks(content);
   if (!blocks) return null;
 
-  return <div className="blog-prose">{blocks}</div>;
+  return <div className="prose">{blocks}</div>;
 }

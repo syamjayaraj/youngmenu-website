@@ -4,33 +4,29 @@ export type PricingPlan = {
   id: string;
   name: string;
   subtitle: string;
-  tag: string | null;
   featured?: boolean;
   features: string[];
   cta: string;
   href: string;
   monthly: {
-    displayPerMonth: string;
+    price: string;
     billingLine: string;
   };
   yearly: {
-    displayPerMonth: string;
+    price: string;
     billingLine: string;
   };
   enterprise?: boolean;
 };
 
 export const lifetimeOffer = {
-  badge: "Limited time offer",
-  badgeDetail: "Only for first 100 restaurants",
-  title: "Get Lifetime Access to YoungMenu",
+  title: "Lifetime access",
   description:
-    "Pay once, use forever. Includes all current features + future updates. No monthly fees. No hidden charges.",
-  perks: "Free onboarding · Priority support · All Automated plan features included",
+    "Pay once and keep every Automated feature, plus future updates. Includes free onboarding and priority support. Open to the first 100 restaurants.",
   price: "₹17,999",
   originalPrice: "₹49,999",
   href: "/contact",
-  cta: "Claim lifetime deal",
+  cta: "Get lifetime access",
 };
 
 export const pricingPlans: PricingPlan[] = [
@@ -38,14 +34,13 @@ export const pricingPlans: PricingPlan[] = [
     id: "smart",
     name: "Smart",
     subtitle: "For small restaurants starting out",
-    tag: null,
     monthly: {
-      displayPerMonth: "₹200",
-      billingLine: "Billed monthly",
+      price: "₹200",
+      billingLine: "Billed every month",
     },
     yearly: {
-      displayPerMonth: "₹166",
-      billingLine: "Billed ₹1,990 yearly (Save 17%)",
+      price: "₹166",
+      billingLine: "Billed ₹1,990 a year",
     },
     features: [
       "Unlimited menu items",
@@ -62,15 +57,14 @@ export const pricingPlans: PricingPlan[] = [
     id: "automated",
     name: "Automated",
     subtitle: "Complete automation suite",
-    tag: "Best value",
     featured: true,
     monthly: {
-      displayPerMonth: "₹501",
-      billingLine: "Billed monthly",
+      price: "₹501",
+      billingLine: "Billed every month",
     },
     yearly: {
-      displayPerMonth: "₹416",
-      billingLine: "Billed ₹4,990 yearly (Save 17%)",
+      price: "₹416",
+      billingLine: "Billed ₹4,990 a year",
     },
     features: [
       "Everything in Smart",
@@ -88,15 +82,14 @@ export const pricingPlans: PricingPlan[] = [
     id: "enterprise",
     name: "Enterprise",
     subtitle: "For chains and franchises",
-    tag: null,
     enterprise: true,
     monthly: {
-      displayPerMonth: "Contact",
-      billingLine: "Custom billing",
+      price: "Custom",
+      billingLine: "Priced for your outlets",
     },
     yearly: {
-      displayPerMonth: "Contact",
-      billingLine: "Custom billing",
+      price: "Custom",
+      billingLine: "Priced for your outlets",
     },
     features: [
       "Everything in Automated",

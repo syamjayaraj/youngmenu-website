@@ -10,137 +10,77 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div
-        className="mt-7 rounded-md border p-5 text-sm"
-        style={{ borderColor: "var(--page-border)", color: "var(--page-fg)" }}
-        role="status"
-        aria-live="polite"
-      >
-        Thanks — we got your message. We&apos;ll be in touch shortly.
+      <div className="form-sent" role="status" aria-live="polite">
+        <h2>Thank you.</h2>
+        <p>We have your message and will be in touch shortly.</p>
       </div>
     );
   }
 
-  const fieldErrors =
-    state.status === "error" ? state.fieldErrors ?? {} : {};
+  const fieldErrors = state.status === "error" ? (state.fieldErrors ?? {}) : {};
+  const field = (name: string) => ({
+    id: `cf-${name}`,
+    name,
+    "aria-invalid": Boolean(fieldErrors[name]) || undefined,
+    "aria-describedby": fieldErrors[name] ? `cf-${name}-error` : undefined,
+  });
+  const error = (name: string) =>
+    fieldErrors[name] ? (
+      <p className="form-error" id={`cf-${name}-error`}>
+        {fieldErrors[name]}
+      </p>
+    ) : null;
 
   return (
-    <form className="mt-7 space-y-4" action={formAction} noValidate>
+    <form className="form" action={formAction} noValidate>
+      {/* Left empty by people, filled in by bots. */}
       <input
         type="text"
         name="website"
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"
-        style={{ position: "absolute", left: "-10000px", width: "1px", height: "1px" }}
+        className="sr-only"
       />
-
       <div>
-        <label
-          htmlFor="cf-name"
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-widest"
-          style={{ color: "var(--page-muted)" }}
-        >
-          Name
-        </label>
-        <input
-          id="cf-name"
-          name="name"
-          type="text"
-          autoComplete="name"
-          placeholder="Your name"
-          className="form-field"
-          required
-          aria-invalid={Boolean(fieldErrors.name) || undefined}
-        />
-        {fieldErrors.name ? (
-          <p className="mt-1 text-xs" style={{ color: "#b34" }}>
-            {fieldErrors.name}
-          </p>
-        ) : null}
+        <label htmlFor="cf-name">Name</label>
+        <input {...field("name")} type="text" autoComplete="name" required />
+        {error("name")}
       </div>
-
-      <div>
-        <label
-          htmlFor="cf-email"
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-widest"
-          style={{ color: "var(--page-muted)" }}
-        >
-          Email
-        </label>
-        <input
-          id="cf-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          placeholder="you@example.com"
-          className="form-field"
-          required
-          aria-invalid={Boolean(fieldErrors.email) || undefined}
-        />
-        {fieldErrors.email ? (
-          <p className="mt-1 text-xs" style={{ color: "#b34" }}>
-            {fieldErrors.email}
-          </p>
-        ) : null}
+      <div className="form-pair">
+        <div>
+          <label htmlFor="cf-email">Email</label>
+          <input
+            {...field("email")}
+            type="email"
+            autoComplete="email"
+            required
+          />
+          {error("email")}
+        </div>
+        <div>
+          <label htmlFor="cf-phone">Phone (optional)</label>
+          <input {...field("phone")} type="tel" autoComplete="tel" />
+          {error("phone")}
+        </div>
       </div>
-
       <div>
-        <label
-          htmlFor="cf-phone"
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-widest"
-          style={{ color: "var(--page-muted)" }}
-        >
-          Phone
-        </label>
-        <input
-          id="cf-phone"
-          name="phone"
-          type="tel"
-          autoComplete="tel"
-          placeholder="+91 ..."
-          className="form-field"
-        />
-      </div>
-
-      <div>
-        <label
-          htmlFor="cf-message"
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-widest"
-          style={{ color: "var(--page-muted)" }}
-        >
-          Message{" "}
-          <span style={{ color: "rgba(122,101,87,0.70)" }}>(optional)</span>
-        </label>
+        <label htmlFor="cf-message">Message (optional)</label>
         <textarea
-          id="cf-message"
-          name="message"
-          rows={4}
+          {...field("message")}
+          rows={5}
           maxLength={2000}
-          placeholder="Tell us about your restaurant or any questions..."
-          className="form-field resize-none"
-          aria-invalid={Boolean(fieldErrors.message) || undefined}
+          placeholder="Your restaurant, cafe or bakery, and what you need"
         />
-        {fieldErrors.message ? (
-          <p className="mt-1 text-xs" style={{ color: "#b34" }}>
-            {fieldErrors.message}
-          </p>
-        ) : null}
+        {error("message")}
       </div>
-
       {state.status === "error" && !state.fieldErrors ? (
-        <p className="text-sm" style={{ color: "#b34" }} role="alert">
+        <p className="form-error" role="alert">
           {state.message}
         </p>
       ) : null}
-
-      <button
-        type="submit"
-        className="framed-button mt-2 w-full"
-        data-tone="amber"
-        disabled={isPending}
-      >
-        {isPending ? "Sending..." : "Send message"}
+      <button type="submit" className="button" disabled={isPending}>
+        {isPending ? "Sending" : "Send message"}
       </button>
     </form>
   );

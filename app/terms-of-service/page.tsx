@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SiteHeader } from "@/app/components/site-header";
-import { SiteFooter } from "@/app/components/site-footer";
+import { Site } from "@/app/components/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -11,49 +10,19 @@ export const metadata: Metadata = {
 
 export default function TermsOfService() {
   return (
-    <>
-      <SiteHeader />
-      <div id="content-root" className="flex min-h-screen flex-col">
-        <main className="flex-1 texture-soft">
-          {/* Hero */}
-          <div
-            className="py-28 text-white sm:py-36"
-            style={{ background: "#13110f" }}
-          >
-            <div className="site-shell">
-              <p className="kicker" style={{ color: "var(--page-amber)" }}>
-                Legal
-              </p>
-              <h1 className="display-title mt-4 max-w-2xl text-5xl text-white sm:text-6xl">
-                Terms of Service
-              </h1>
-              <p
-                className="mt-4 text-sm"
-                style={{ color: "rgba(255,255,255,0.45)" }}
-              >
-                Last updated: 1 January 2026
-              </p>
-            </div>
-          </div>
-
-          {/* Content */}
-          <div className="py-16 sm:py-20">
-            <div className="site-shell">
-              <div className="mx-auto max-w-3xl">
-                <LegalContent />
-              </div>
-            </div>
-          </div>
-        </main>
-        <SiteFooter />
-      </div>
-    </>
+    <Site>
+      <article className="wrap article enter">
+        <h1>Terms of Service</h1>
+        <p className="article-meta">Last updated 1 January 2026</p>
+        <LegalContent />
+      </article>
+    </Site>
   );
 }
 
 function LegalContent() {
   return (
-    <div className="legal-prose">
+    <div className="prose">
       <Section title="1. Acceptance of Terms">
         <p>
           By accessing or using the YoungMenu platform (&ldquo;Service&rdquo;),
@@ -178,12 +147,7 @@ function LegalContent() {
       <Section title="7. Data and Privacy">
         <p>
           Your use of the Service is also governed by our{" "}
-          <Link
-            href="/privacy-policy"
-            style={{ color: "var(--page-amber-deep)" }}
-          >
-            Privacy Policy
-          </Link>
+          <Link href="/privacy-policy">Privacy Policy</Link>
           , which is incorporated into these Terms by reference. You are
           responsible for ensuring that your use of the Service complies with
           applicable data protection laws, including obtaining necessary
@@ -256,7 +220,7 @@ function LegalContent() {
 
       <Section title="14. Contact Us">
         <p>For questions about these Terms, please contact:</p>
-        <address className="not-italic">
+        <address>
           <strong>Floyet Labs &amp; Technologies LLP</strong>
           <br />
           Door No: 2211, 2/1149/I 100
@@ -269,22 +233,11 @@ function LegalContent() {
         </address>
       </Section>
 
-      <div
-        className="mt-12 flex gap-4 border-t pt-8"
-        style={{ borderColor: "rgba(54,34,22,0.10)" }}
-      >
-        <Link
-          href="/privacy-policy"
-          className="text-sm font-semibold transition-colors hover:text-[#2d1f18]"
-          style={{ color: "var(--page-amber-deep)" }}
-        >
+      <div className="article-end">
+        <Link href="/privacy-policy">
           Privacy Policy →
         </Link>
-        <Link
-          href="/cookie-policy"
-          className="text-sm font-semibold transition-colors hover:text-[#2d1f18]"
-          style={{ color: "var(--page-amber-deep)" }}
-        >
+        <Link href="/cookie-policy">
           Cookie Policy →
         </Link>
       </div>
@@ -300,14 +253,9 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mb-10">
-      <h2 className="display-title mb-4 text-2xl text-[#2d1f18]">{title}</h2>
-      <div
-        className="space-y-3 text-[0.94rem] leading-8"
-        style={{ color: "var(--page-muted)" }}
-      >
-        {children}
-      </div>
+    <section>
+      <h2>{title}</h2>
+      {children}
     </section>
   );
 }

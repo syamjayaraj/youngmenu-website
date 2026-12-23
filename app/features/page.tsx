@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { SiteHeader } from "@/app/components/site-header";
-import { SiteFooter } from "@/app/components/site-footer";
-import { PageHero } from "@/app/components/page-hero";
-import { SectionHeading } from "@/app/components/section-heading";
-import { CheckList } from "@/app/components/check-list";
-import { deepFeatures, keyFeatures } from "@/app/lib/manager-features";
+import { ArrowLink } from "@/app/components/arrow-link";
+import { Checks } from "@/app/components/checks";
+import { Closing } from "@/app/components/closing";
+import { Glyph } from "@/app/components/glyph";
+import { PageHead } from "@/app/components/page-head";
+import { Screen } from "@/app/components/screen";
+import { SectionHead } from "@/app/components/section-head";
+import { Site } from "@/app/components/site";
+import { StoreButtons } from "@/app/components/store-buttons";
+import { extras, features } from "@/app/lib/manager-features";
 
 export const metadata: Metadata = {
   title: "Features",
@@ -19,99 +21,48 @@ export const metadata: Metadata = {
 
 export default function FeaturesPage() {
   return (
-    <>
-      <SiteHeader />
-      <div id="content-root" className="flex min-h-screen flex-col">
-        <main className="flex-1">
-          <PageHero
-            kicker="YoungMenu Manager"
-            title="Everything you need to run your business."
-            description="Powerful tools built for restaurants, cafes, and home bakers — from the first counter shift to growing customer trust."
-          />
-
-          <section className="wood-surface section-block">
-            <div className="site-shell">
-              <SectionHeading
-                kicker="Key features"
-                title="Built for how food businesses run."
-                description="Counter POS, kitchen flow, menus, and reports — designed to stay calm during busy service."
-              />
-              <div className="feature-icon-grid mt-12">
-                {keyFeatures.map((feature) => (
-                  <article key={feature.title} className="feature-icon-card paper-card">
-                    <span className="feature-icon-card__icon" aria-hidden="true">
-                      {feature.icon}
-                    </span>
-                    <h3 className="feature-icon-card__title">{feature.title}</h3>
-                    <p className="feature-icon-card__desc">{feature.desc}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section className="texture-alt section-block">
-            <div className="site-shell">
-              <SectionHeading
-                kicker="In depth"
-                title="Advanced tools to transform your business."
-                description="See how each part of YoungMenu Manager fits together for your team."
-              />
-              <div className="feature-showcase-list mt-14">
-                {deepFeatures.map((feature) => (
-                  <article
-                    key={feature.kicker}
-                    className={`feature-showcase ${feature.reverse ? "feature-showcase--reverse" : ""}`.trim()}
-                  >
-                    <div className="feature-showcase__copy">
-                      <p className="kicker">{feature.kicker}</p>
-                      <h3 className="display-title feature-showcase__title mt-3">
-                        {feature.title}
-                      </h3>
-                      <p className="feature-showcase__desc">{feature.description}</p>
-                      <CheckList items={feature.points} />
-                    </div>
-                    <div className="feature-showcase__media paper-card">
-                      <Image
-                        src={feature.image}
-                        alt={feature.alt}
-                        width={800}
-                        height={520}
-                        className="h-auto w-full object-contain p-3"
-                        sizes="(max-width: 1024px) 100vw, 540px"
-                      />
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section className="texture-soft section-block">
-            <div className="site-shell text-center">
-              <h2 className="display-title text-4xl text-[#241813] sm:text-5xl">
-                Ready to see it in action?
-              </h2>
-              <p
-                className="mx-auto mt-5 max-w-xl text-base leading-8"
-                style={{ color: "var(--page-muted)" }}
-              >
-                Book a demo and we will walk you through setup for your menu, counter, and
-                kitchen workflow.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <Link href="/contact" className="framed-button" data-tone="amber">
-                  Request a demo
-                </Link>
-                <Link href="/youngmenu-manager" className="framed-button" data-tone="dark">
-                  YoungMenu Manager
-                </Link>
-              </div>
-            </div>
-          </section>
-        </main>
-        <SiteFooter />
-      </div>
-    </>
+    <Site>
+      <PageHead
+        label="YoungMenu Manager"
+        title="Everything the day needs, in one app."
+        copy="From the first order at the counter to closing the day. Here is what each part does."
+        links={features.map((f) => ({ href: `#${f.id}`, label: f.label }))}
+      />
+      <section className="wrap section">
+        <div className="bento app-features">
+          {features.map((f) => (
+            <article key={f.id} id={f.id} className="tile" data-reveal>
+              <h2>{f.title}</h2>
+              <p>{f.text}</p>
+              <Checks items={f.points} />
+              <Screen src={f.image} alt={f.alt} />
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="wrap section">
+        <div data-reveal>
+          <SectionHead label="More" title="Also in the app." />
+        </div>
+        <ul className="cards">
+          {extras.map((x) => (
+            <li key={x.title} data-reveal>
+              <i>
+                <Glyph name={x.icon} />
+              </i>
+              <h3>{x.title}</h3>
+              <p>{x.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <Closing
+        title="Ready to see it in action?"
+        copy="Book a demo and we will walk you through setup for your menu, counter and kitchen."
+      >
+        <ArrowLink href="/contact">Request a demo</ArrowLink>
+        <StoreButtons />
+      </Closing>
+    </Site>
   );
 }

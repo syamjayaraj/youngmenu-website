@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SiteHeader } from "@/app/components/site-header";
-import { SiteFooter } from "@/app/components/site-footer";
-import { PageHero } from "@/app/components/page-hero";
-import { ContactDetails } from "@/app/components/contact-details";
 import { ContactForm } from "@/app/components/contact-form";
+import { Site } from "@/app/components/site";
+import { EMAIL, PHONE, PHONE_HREF } from "@/app/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,39 +14,44 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
-      <SiteHeader />
-      <div id="content-root" className="flex min-h-screen flex-col">
-        <main className="flex-1">
-          <PageHero
-            kicker="Contact"
-            title="Let's talk about your food business."
-            description="Request a demo, ask a question, or tell us about your restaurant, cafe, or bakery. Our team will get back to you shortly."
-          />
-
-          <section className="texture-soft section-block">
-            <div className="site-shell">
-              <div className="contact-page">
-                <ContactDetails />
-                <div className="contact-page__form paper-card">
-                  <h2 className="display-title text-3xl text-[#241813]">Send a message</h2>
-                  <p className="mt-2 text-sm leading-7" style={{ color: "var(--page-muted)" }}>
-                    Fill in the form and we will reach out to schedule a demo or answer
-                    your question.
-                  </p>
-                  <ContactForm />
-                </div>
-              </div>
-              <p className="contact-page__manager-note">
-                Looking for product details?{" "}
-                <Link href="/features">Explore YoungMenu Manager features</Link> or visit{" "}
-                <Link href="/youngmenu-manager">the manager page</Link>.
-              </p>
+    <Site>
+      <section className="wrap contact">
+        <div>
+          <p className="label">Contact</p>
+          <h1>Tell us about your food business.</h1>
+          <p className="copy">
+            Request a demo, ask about plans or get help with the app. We usually
+            reply within one business day.
+          </p>
+          <dl className="details">
+            <div>
+              <dt>Phone</dt>
+              <dd>
+                <a href={PHONE_HREF}>{PHONE}</a>
+              </dd>
             </div>
-          </section>
-        </main>
-        <SiteFooter />
-      </div>
-    </>
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Office</dt>
+              <dd>
+                Floyet Labs &amp; Technologies LLP
+                <br />
+                Door No: 2211, 2/1149/I 100
+                <br />
+                Hilite Business Park
+                <br />
+                Kozhikode 673014
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <ContactForm />
+      </section>
+    </Site>
   );
 }

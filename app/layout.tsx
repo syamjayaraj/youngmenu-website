@@ -1,18 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const displayFont = localFont({
-  src: [
-    { path: "./fonts/NewYork.ttf",       weight: "400", style: "normal" },
-    { path: "./fonts/NewYorkItalic.ttf", weight: "400", style: "italic" },
-  ],
-  variable: "--font-display",
-  display: "swap",
-});
-
+// Kept in the repository so a build never depends on reaching Google Fonts.
 const bodyFont = localFont({
-  src: "./fonts/SFNS.ttf",
+  src: "./fonts/Geist.woff2",
+  weight: "100 900",
   variable: "--font-body",
   display: "swap",
 });
@@ -100,20 +93,22 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#1a1512",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
+    // The attribute tells Next.js to open each new page at its top at once
+    // instead of gliding there; smooth scrolling is for jump links.
     <html
-      lang="en"
-      className={`${displayFont.variable} ${bodyFont.variable} h-full antialiased`}
+      lang="en-IN"
+      className={bodyFont.variable}
+      data-scroll-behavior="smooth"
     >
-      <body className="min-h-full">
-        <a className="skip-link" href="#content-root">
-          Skip to content
-        </a>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

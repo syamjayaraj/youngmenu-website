@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SiteHeader } from "@/app/components/site-header";
-import { SiteFooter } from "@/app/components/site-footer";
+import { Site } from "@/app/components/site";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
@@ -11,49 +10,19 @@ export const metadata: Metadata = {
 
 export default function CookiePolicy() {
   return (
-    <>
-      <SiteHeader />
-      <div id="content-root" className="flex min-h-screen flex-col">
-        <main className="flex-1 texture-soft">
-          {/* Hero */}
-          <div
-            className="py-28 text-white sm:py-36"
-            style={{ background: "#13110f" }}
-          >
-            <div className="site-shell">
-              <p className="kicker" style={{ color: "var(--page-amber)" }}>
-                Legal
-              </p>
-              <h1 className="display-title mt-4 max-w-2xl text-5xl text-white sm:text-6xl">
-                Cookie Policy
-              </h1>
-              <p
-                className="mt-4 text-sm"
-                style={{ color: "rgba(255,255,255,0.45)" }}
-              >
-                Last updated: 1 January 2026
-              </p>
-            </div>
-          </div>
-
-          {/* Content */}
-          <div className="py-16 sm:py-20">
-            <div className="site-shell">
-              <div className="mx-auto max-w-3xl">
-                <LegalContent />
-              </div>
-            </div>
-          </div>
-        </main>
-        <SiteFooter />
-      </div>
-    </>
+    <Site>
+      <article className="wrap article enter">
+        <h1>Cookie Policy</h1>
+        <p className="article-meta">Last updated 1 January 2026</p>
+        <LegalContent />
+      </article>
+    </Site>
   );
 }
 
 function LegalContent() {
   return (
-    <div className="legal-prose">
+    <div className="prose">
       <Section title="1. What Are Cookies">
         <p>
           Cookies are small text files placed on your device (computer, tablet,
@@ -185,7 +154,7 @@ function LegalContent() {
 
       <Section title="8. Contact Us">
         <p>If you have questions about our use of cookies, please contact:</p>
-        <address className="not-italic">
+        <address>
           <strong>Floyet Labs &amp; Technologies LLP</strong>
           <br />
           Door No: 2211, 2/1149/I 100
@@ -198,22 +167,11 @@ function LegalContent() {
         </address>
       </Section>
 
-      <div
-        className="mt-12 flex gap-4 border-t pt-8"
-        style={{ borderColor: "rgba(54,34,22,0.10)" }}
-      >
-        <Link
-          href="/privacy-policy"
-          className="text-sm font-semibold transition-colors hover:text-[#2d1f18]"
-          style={{ color: "var(--page-amber-deep)" }}
-        >
+      <div className="article-end">
+        <Link href="/privacy-policy">
           Privacy Policy →
         </Link>
-        <Link
-          href="/terms-of-service"
-          className="text-sm font-semibold transition-colors hover:text-[#2d1f18]"
-          style={{ color: "var(--page-amber-deep)" }}
-        >
+        <Link href="/terms-of-service">
           Terms of Service →
         </Link>
       </div>
@@ -229,14 +187,9 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mb-10">
-      <h2 className="display-title mb-4 text-2xl text-[#2d1f18]">{title}</h2>
-      <div
-        className="space-y-3 text-[0.94rem] leading-8"
-        style={{ color: "var(--page-muted)" }}
-      >
-        {children}
-      </div>
+    <section>
+      <h2>{title}</h2>
+      {children}
     </section>
   );
 }
@@ -245,65 +198,31 @@ type CookieRow = { type: string; purpose: string; examples: string };
 
 function CookieTable({ rows }: { rows: CookieRow[] }) {
   return (
-    <div
-      className="mt-4 overflow-x-auto rounded-2xl"
-      style={{ border: "1px solid rgba(54,34,22,0.10)" }}
-    >
-      <table className="w-full text-sm">
+    <div className="table-scroll">
+      <table>
         <thead>
-          <tr
-            style={{
-              background: "rgba(54,34,22,0.04)",
-              borderBottom: "1px solid rgba(54,34,22,0.10)",
-            }}
-          >
-            <th
-              className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider"
-              style={{ color: "#5e4a3c" }}
-            >
+          <tr>
+            <th>
               Type
             </th>
-            <th
-              className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider"
-              style={{ color: "#5e4a3c" }}
-            >
+            <th>
               Purpose
             </th>
-            <th
-              className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider"
-              style={{ color: "#5e4a3c" }}
-            >
+            <th>
               Examples
             </th>
           </tr>
         </thead>
         <tbody>
-          {rows.map((row, i) => (
-            <tr
-              key={row.type}
-              style={{
-                borderBottom:
-                  i < rows.length - 1
-                    ? "1px solid rgba(54,34,22,0.07)"
-                    : undefined,
-              }}
-            >
-              <td
-                className="px-5 py-4 font-semibold align-top"
-                style={{ color: "#2d1f18", whiteSpace: "nowrap" }}
-              >
+          {rows.map((row) => (
+            <tr key={row.type}>
+              <td>
                 {row.type}
               </td>
-              <td
-                className="px-5 py-4 leading-7 align-top"
-                style={{ color: "var(--page-muted)" }}
-              >
+              <td>
                 {row.purpose}
               </td>
-              <td
-                className="px-5 py-4 leading-7 align-top"
-                style={{ color: "var(--page-muted)" }}
-              >
+              <td>
                 {row.examples}
               </td>
             </tr>

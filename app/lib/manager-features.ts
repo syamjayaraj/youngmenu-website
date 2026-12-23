@@ -1,138 +1,151 @@
-export type KeyFeature = {
-  icon: string;
+export type Feature = {
+  id: string;
+  label: string;
   title: string;
-  desc: string;
-};
-
-export type DeepFeature = {
-  kicker: string;
-  title: string;
-  description: string;
+  text: string;
   points: string[];
   image: string;
   alt: string;
-  reverse?: boolean;
 };
 
-export const keyFeatures: KeyFeature[] = [
+const screen = (name: string) => `/assets/screens/${name}.webp`;
+
+export const features: Feature[] = [
   {
-    icon: "◈",
-    title: "Smart Dashboard",
-    desc: "Real-time overview of orders, sales, menu, and kitchen queue — all on one screen.",
-  },
-  {
-    icon: "◎",
-    title: "Menu Management",
-    desc: "Categories, modifiers, pricing, and availability in one catalogue.",
-  },
-  {
-    icon: "₹",
-    title: "Payments & Billing",
-    desc: "Record counter payments, track dues, and review itemized receipts.",
-  },
-  {
-    icon: "✦",
+    id: "pos",
+    label: "Counter POS",
     title: "Counter POS",
-    desc: "Fast walk-in ordering built for busy restaurant and cafe hours.",
+    text: "Take walk-in orders without slowing the queue.",
+    points: [
+      "Menu search by name, category or item code",
+      "Variants and add-ons on every dish",
+      "Cash, UPI and card payments",
+    ],
+    image: screen("pos"),
+    alt: "Counter POS in YoungMenu Manager",
   },
   {
-    icon: "▤",
-    title: "Kitchen Display",
-    desc: "Live order queue so the kitchen stays aligned with the front counter.",
+    id: "kitchen",
+    label: "Kitchen",
+    title: "Kitchen display",
+    text: "A live queue that keeps the kitchen in step with the counter.",
+    points: [
+      "New, cooking and ready at a glance",
+      "Separate lists for each station",
+      "Kitchen tickets on 58mm and 80mm thermal printers",
+    ],
+    image: screen("kitchen"),
+    alt: "Kitchen queue in YoungMenu Manager",
   },
   {
-    icon: "☰",
-    title: "Reports & Oversight",
-    desc: "Owner-ready reports for sales, orders, and daily operations.",
+    id: "tables",
+    label: "Tables",
+    title: "Tables and waiters",
+    text: "Know which table is free and who is waiting for it.",
+    points: [
+      "Tables by floor and section",
+      "A waiting list that suggests a table that fits",
+      "Orders taken at the table by the waiter",
+    ],
+    image: screen("tables"),
+    alt: "Tables and waiting guests in YoungMenu Manager",
+  },
+  {
+    id: "orders",
+    label: "Orders",
+    title: "Orders and bills",
+    text: "Every order in one list, whichever way it came in.",
+    points: [
+      "Counter, table, takeaway and delivery orders",
+      "Search by order, table, guest or item",
+      "Open bills that stay visible until they are settled",
+    ],
+    image: screen("orders"),
+    alt: "Orders and bills in YoungMenu Manager",
+  },
+  {
+    id: "menu",
+    label: "Menu",
+    title: "Menu",
+    text: "Change a price or pause a dish, and the counter and store follow.",
+    points: [
+      "Categories, variants, add-ons and allergens",
+      "Service periods for breakfast, lunch and dinner",
+      "One switch for sold-out items",
+    ],
+    image: screen("menu"),
+    alt: "Menu items and availability in YoungMenu Manager",
+  },
+  {
+    id: "reports",
+    label: "Reports",
+    title: "Reports",
+    text: "How the business is doing, for the day, the month or the year.",
+    points: [
+      "Gross sales, collections and open dues",
+      "Tax, discounts and average ticket",
+      "Reports you can export and share",
+    ],
+    image: screen("reports"),
+    alt: "Sales report in YoungMenu Manager",
+  },
+  {
+    id: "day-close",
+    label: "Day close",
+    title: "Day close",
+    text: "Close the day with numbers that add up.",
+    points: [
+      "Sales, refunds, tax and discounts in one summary",
+      "Collections by payment method",
+      "A reminder if orders are still open",
+    ],
+    image: screen("day-close"),
+    alt: "Day close summary in YoungMenu Manager",
+  },
+  {
+    id: "staff",
+    label: "Staff",
+    title: "Staff and outlets",
+    text: "Everyone gets the right access, at every outlet.",
+    points: [
+      "Owner, cashier, waiter and kitchen roles",
+      "Counter PINs for quick switching",
+      "Manager approval for refunds, voids and discounts",
+    ],
+    image: screen("staff"),
+    alt: "Staff roles in YoungMenu Manager",
   },
 ];
 
-export const deepFeatures: DeepFeature[] = [
+export const extras = [
   {
-    kicker: "Dashboard",
-    title: "Start every day with a clear business overview.",
-    description:
-      "Greet staff with today’s sales, live orders, and menu status. Switch between day, week, or month views, then jump straight into common counter tasks from shortcuts.",
-    points: [
-      "Sales, orders, and kitchen queue at a glance",
-      "Quick actions: new order, menu update, reports",
-      "Today’s activity and recent walk-ins",
-      "Works on phone and tablet at the counter",
-    ],
-    image: "/assets/app-ss-all.png",
-    alt: "YoungMenu Manager dashboard on multiple devices",
+    icon: "cake",
+    title: "Custom orders",
+    text: "Take cake and catering enquiries and reply with an itemised quote.",
   },
   {
-    kicker: "Counter POS",
-    title: "Record walk-in orders without slowing the queue.",
-    description:
-      "Counter staff search the menu, build the cart, and complete payment in a guided flow built for busy service hours.",
-    points: [
-      "Menu search with categories and modifiers",
-      "Orders flow to kitchen display instantly",
-      "Cart with cash, UPI, and card payments",
-      "Confirm and review receipts from the counter",
-    ],
-    image: "/assets/youngmenu-ss-phone-tab.png",
-    alt: "YoungMenu Manager Counter POS on tablet and phone",
-    reverse: true,
+    icon: "calendar-clock",
+    title: "Production calendar",
+    text: "Scheduled orders and accepted quotes, by the day they are due.",
   },
   {
-    kicker: "Menu",
-    title: "Browse and update your menu with confidence.",
-    description:
-      "Search the full menu catalogue by item or category. Filter by availability, modifiers, and specials so counter staff find the right dish quickly.",
-    points: [
-      "Item and category search across the menu",
-      "Modifiers and pricing on every card",
-      "Availability toggles for sold-out items",
-      "Add selections to cart in one tap",
-    ],
-    image: "/assets/app-ss.png",
-    alt: "YoungMenu Manager menu catalogue",
+    icon: "wallet",
+    title: "Stock and expenses",
+    text: "Record supplies, utilities and other costs next to your sales.",
   },
   {
-    kicker: "Orders",
-    title: "Review every transaction in one list.",
-    description:
-      "See counter orders, online requests, and status in separate views. Search by customer or receipt, filter by date, and confirm what was collected at the desk.",
-    points: [
-      "Counter, takeaway, and delivery order views",
-      "Search and date or status filters",
-      "Payment method and receipt IDs per order",
-      "Confirmed totals with item breakdown",
-    ],
-    image: "/assets/app-ss.png",
-    alt: "YoungMenu Manager orders list",
-    reverse: true,
+    icon: "printer",
+    title: "Print hubs",
+    text: "Pair kitchen and billing printers once and use them from any device.",
   },
   {
-    kicker: "Expenses",
-    title: "Track spending alongside daily sales.",
-    description:
-      "Log utilities, supplies, salaries, and other costs with categories and dates so owners see how the business is performing beyond counter collections.",
-    points: [
-      "Add expenses with category and vendor notes",
-      "Running total and entry count at a glance",
-      "Cash and other payment methods recorded",
-      "Simple list built for monthly reconciliation",
-    ],
-    image: "/assets/app-ss-all.png",
-    alt: "YoungMenu Manager expense tracking",
-    reverse: true,
+    icon: "store",
+    title: "Several outlets",
+    text: "Switch between outlets, with separate permissions in each.",
   },
   {
-    kicker: "Administration & Print Hubs",
-    title: "Manage staff, outlets, and kitchen printers from one hub.",
-    description:
-      "Owners and managers configure GST & discount caps, switch outlets, grant role permissions, set fast counter PINs, and pair thermal kitchen printers across mobile, tablet, and desktop web.",
-    points: [
-      "Multi-outlet switching with per-store role permissions",
-      "Manager PIN approvals for refunds, voids & custom discounts",
-      "Paired 58mm/80mm ESC/POS kitchen & billing print hubs",
-      "Z-Close financial reports, CSV export & security audit log",
-    ],
-    image: "/assets/youngmenu-ss-phone-tab.png",
-    alt: "YoungMenu Manager settings and administration",
+    icon: "receipt",
+    title: "GST billing",
+    text: "Set your GST and discount limits, and print itemised receipts.",
   },
 ];

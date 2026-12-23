@@ -1,33 +1,136 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { SiteHeader } from '@/app/components/site-header';
-import { SiteFooter } from '@/app/components/site-footer';
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLink } from "@/app/components/arrow-link";
+import { Checks } from "@/app/components/checks";
+import { Closing } from "@/app/components/closing";
+import { Glyph } from "@/app/components/glyph";
+import { Hero } from "@/app/components/hero";
+import { SectionHead } from "@/app/components/section-head";
+import { Site } from "@/app/components/site";
+
 export const metadata: Metadata = {
-  title: 'YoungMenu Store — order directly from your favourite business',
-  description: 'Browse menus, customize your order, choose pickup or local delivery, and request custom cakes or catering through a business’s Youngmenu link.',
-  alternates: { canonical: '/youngmenu' },
+  title: "YoungMenu Store — order directly from your favourite business",
+  description:
+    "Browse menus, customize your order, choose pickup or local delivery, and request custom cakes or catering through a business’s YoungMenu link.",
+  alternates: { canonical: "/youngmenu" },
 };
+
+const steps = [
+  {
+    icon: "utensils",
+    title: "Make it yours",
+    text: "See dietary information, sizes and add-ons before anything goes in your basket.",
+  },
+  {
+    icon: "clock",
+    title: "Pick a time",
+    text: "Choose from the times the business offers. Delivery and its fee are shown before you order.",
+  },
+  {
+    icon: "cake",
+    title: "Ask for something special",
+    text: "Send a cake or catering enquiry, read the itemised quote and approve it from your private link.",
+  },
+];
+
+function StoreFinder() {
+  return (
+    <form action="/order" method="get" className="finder">
+      <h2>Open a menu</h2>
+      <label htmlFor="store-link">Business link name</label>
+      <input
+        id="store-link"
+        name="store"
+        required
+        maxLength={100}
+        pattern="[a-zA-Z0-9\-]+"
+        title="Letters, numbers and hyphens"
+        placeholder="the-neighbourhood-bakery"
+        autoCapitalize="none"
+        autoComplete="off"
+        spellCheck={false}
+      />
+      <button className="button">Open menu</button>
+      <p>
+        It is the last part of the link the business shared with you. You can
+        also scan their QR code.
+      </p>
+    </form>
+  );
+}
+
 export default function OrderingPage() {
-  return <><SiteHeader /><main id="content-root" className="texture-soft min-h-screen pt-32">
-    <section className="site-shell py-16 text-center">
-      <p className="kicker">Youngmenu Store</p>
-      <h1 className="display-title mx-auto mt-6 max-w-3xl text-5xl text-[#241813]">Good food. Direct from the people who make it.</h1>
-      <p className="section-heading__desc mx-auto mt-6 max-w-2xl">Open your favourite restaurant, café or baker’s link. Choose your items and a pickup or delivery time, then follow your order in the YoungMenu app or browser.</p>
-      <div className="mt-8"><Link href="/open-customer" className="framed-button" data-tone="dark">Open YoungMenu app</Link></div>
-      <form action="/order" method="get" className="paper-card mx-auto mt-10 flex max-w-xl flex-col gap-4 p-8 text-left">
-        <label htmlFor="store-link" className="font-semibold">Business link name</label>
-        <input id="store-link" name="store" required maxLength={100} pattern="[a-zA-Z0-9-]+" placeholder="the-neighbourhood-bakery" className="rounded-xl border border-stone-300 bg-white p-4 text-stone-900" />
-        <button className="framed-button" data-tone="amber">Open menu →</button>
-        <p className="text-sm text-stone-600">Use the name from the business’s Youngmenu link, or scan the QR code they shared.</p>
-      </form>
-    </section>
-    <section className="site-shell grid gap-6 py-12 md:grid-cols-3">
-      {[
-        ['Make it yours', 'Browse products, dietary information, sizes and add-ons before adding to your basket.'],
-        ['Plan your pickup', 'Choose from the business’s available times. Delivery availability and fees are shown before you order.'],
-        ['Something special?', 'Send a cake or catering enquiry, review the business’s itemized quote, and approve it through your private link.'],
-      ].map(([title, body]) => <article className="paper-card p-8" key={title}><h2 className="display-title text-2xl">{title}</h2><p className="mt-4 leading-7 text-stone-700">{body}</p></article>)}
-    </section>
-    <section className="site-shell py-16 text-center"><h2 className="display-title text-3xl">Run a food business?</h2><p className="my-5">Manage your menu, incoming orders and custom requests with Youngmenu Manager.</p><Link href="/youngmenu-manager" className="framed-button" data-tone="amber">Explore Manager</Link></section>
-  </main><SiteFooter /></>;
+  return (
+    <Site>
+      <Hero
+        label="YoungMenu Store"
+        title="Good food, direct from the people who make it."
+        copy="Open your favourite restaurant, cafe or baker’s link. Choose your items and a time, then follow your order."
+        points={[
+          { icon: "smartphone", text: "App or browser" },
+          { icon: "calendar-clock", text: "Pickup or delivery" },
+          { icon: "bell", text: "Live order status" },
+        ]}
+        art={<StoreFinder />}
+        strip="Do you run a food business? Take orders from your own link."
+        stripActions={
+          <Link href="/youngmenu-manager" className="button button-ink">
+            See YoungMenu Manager
+            <Glyph name="arrow-up-right" size={16} />
+          </Link>
+        }
+      >
+        {/* A route handler that redirects, so it must not be prefetched. */}
+        <a href="/open-customer" className="button button-quiet">
+          Open the YoungMenu app
+        </a>
+      </Hero>
+      <section className="wrap">
+        <ul className="cards">
+          {steps.map((x) => (
+            <li key={x.title} data-reveal>
+              <i>
+                <Glyph name={x.icon} />
+              </i>
+              <h2>{x.title}</h2>
+              <p>{x.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="wrap section split">
+        <div data-reveal>
+          <SectionHead
+            label="In step"
+            title="You see what the kitchen sees."
+            copy="When a business runs on YoungMenu Manager, its menu, availability and your order status come straight from the counter."
+          />
+          <Checks
+            items={[
+              "Menus and prices that are up to date",
+              "Sign in with a code sent to your phone",
+              "A private link to track each order",
+            ]}
+          />
+        </div>
+        <div data-reveal>
+          <Image
+            src="/assets/restaurant.webp"
+            alt="A waiter serving a table of friends in a restaurant"
+            width={1200}
+            height={798}
+            className="photo"
+            sizes="(max-width: 1100px) 100vw, 600px"
+          />
+        </div>
+      </section>
+      <Closing
+        title="Run a food business?"
+        copy="Manage your menu, incoming orders and custom requests with YoungMenu Manager."
+      >
+        <ArrowLink href="/youngmenu-manager">See YoungMenu Manager</ArrowLink>
+      </Closing>
+    </Site>
+  );
 }

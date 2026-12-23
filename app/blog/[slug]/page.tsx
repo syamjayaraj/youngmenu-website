@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SiteHeader } from "@/app/components/site-header";
-import { SiteFooter } from "@/app/components/site-footer";
+import { Site } from "@/app/components/site";
 import { CmsImage } from "@/app/components/cms-image";
 import { BlogRichText } from "@/app/components/blog-rich-text";
 import {
@@ -63,49 +62,27 @@ export default async function BlogPostPage({ params }: PageProps) {
   const dateLabel = formatBlogDate(post.publishedDate);
 
   return (
-    <>
-      <SiteHeader />
-      <div id="content-root" className="flex min-h-screen flex-col">
-        <main className="flex-1 texture-soft">
-          <section className="py-12 sm:py-16">
-            <div className="site-shell">
-              <Link href="/blog" className="blog-back-link">
-                ← Back to blog
-              </Link>
-
-              <article className="blog-article">
-                <header className="blog-article__header">
-                  {dateLabel ? (
-                    <p className="blog-article__date">{dateLabel}</p>
-                  ) : null}
-                  <h1 className="display-title blog-article__title">
-                    {post.title}
-                  </h1>
-                </header>
-
-                {post.coverImageUrl ? (
-                  <div className="blog-article__cover paper-card overflow-hidden rounded-[1.75rem]">
-                    <CmsImage
-                      src={post.coverImageUrl}
-                      alt={post.coverImageAlt ?? post.title}
-                      width={post.coverImageWidth}
-                      height={post.coverImageHeight}
-                      className="h-auto w-full object-cover"
-                      priority
-                      sizes="(max-width: 1200px) 100vw, 1180px"
-                    />
-                  </div>
-                ) : null}
-
-                <div className="blog-article__content">
-                  <BlogRichText content={post.content} />
-                </div>
-              </article>
-            </div>
-          </section>
-        </main>
-        <SiteFooter />
-      </div>
-    </>
+    <Site>
+      <article className="wrap article enter">
+        <h1>{post.title}</h1>
+        {dateLabel ? <p className="article-meta">{dateLabel}</p> : null}
+        {post.coverImageUrl ? (
+          <CmsImage
+            src={post.coverImageUrl}
+            alt={post.coverImageAlt ?? post.title}
+            width={post.coverImageWidth}
+            height={post.coverImageHeight}
+            className="article-image"
+            priority
+            sizes="(max-width: 960px) 100vw, 960px"
+          />
+        ) : null}
+        <BlogRichText content={post.content} />
+        <p className="article-end">
+          <Link href="/blog">All articles</Link>
+          <Link href="/contact">Contact us</Link>
+        </p>
+      </article>
+    </Site>
   );
 }
