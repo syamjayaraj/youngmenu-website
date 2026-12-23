@@ -5,7 +5,7 @@ export function Logo({ mark = false }: { mark?: boolean }) {
   const symbol = (
     <span className="logo-mark">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/assets/logo/logo-tile.webp" alt="" width={34} height={34} />
+      <img src="/assets/logo/logo-tile.svg" alt="" width={34} height={34} />
     </span>
   );
   if (mark) return symbol;
