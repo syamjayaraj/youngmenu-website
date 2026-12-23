@@ -88,27 +88,9 @@ function resolveMediaUrl(media: unknown): {
   return { url, alt, width, height };
 }
 
-function hasNoStore(attrs: Record<string, unknown>): boolean {
-  if (!("store" in attrs)) return true;
-
-  const store = attrs.store;
-
-  if (store == null) return true;
-
-  if (typeof store === "object") {
-    const record = store as Record<string, unknown>;
-    if (record.data === null) return true;
-    if (record.data === undefined && record.id == null) return true;
-  }
-
-  return false;
-}
-
 function normalizeBlogPost(entry: unknown): BlogPost | null {
   const attrs = unwrapEntry(entry);
   if (!attrs) return null;
-
-  if (!hasNoStore(attrs)) return null;
 
   const slug = attrs.slug;
   const title = attrs.title;
@@ -143,8 +125,9 @@ function blogQueryParams(extra?: Record<string, string | undefined>) {
     "sort[1]": "publishedDate:desc",
     "pagination[pageSize]": "100",
     "populate[coverImage]": "true",
-    "populate[store]": "true",
     "filters[publishedAt][$notNull]": "true",
+    // Leaves out the posts restaurants write for their own store.
+    scope: "website",
     ...extra,
   };
 
