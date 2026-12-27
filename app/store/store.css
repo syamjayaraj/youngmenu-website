@@ -1,0 +1,299 @@
+/* Store pages (youngmenu.com/store/<slug>) — scoped styles migrated from youngmenu-store. */
+:root { --font-display: var(--font-body); --page-cream:#fffaf4; --page-soft:#f5ede4; --page-muted:#7a6557; --page-line:rgba(54,34,22,.12); --page-amber:#c9a05d; --page-amber-deep:#8d6135; --page-brown:#2d1f18; --page-chalk:#121212; --page-olive:#576248; --shadow-soft:0 24px 70px rgba(32,19,12,.1); --shadow-strong:0 30px 90px rgba(17,10,5,.22); --header-height:5.75rem; }
+.site-shell {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3vw, 2rem);
+}
+
+.display-title {
+  font-family: var(--font-display), serif;
+  letter-spacing: -0.04em;
+}
+
+.kicker {
+  font-size: 0.73rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--page-amber);
+}
+
+.ornament-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: fit-content;
+  color: rgba(92, 62, 38, 0.55);
+}
+
+.ornament-line::before,
+.ornament-line::after {
+  content: "";
+  height: 1px;
+  width: 3.5rem;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+}
+
+.ornament-line[data-light="true"] {
+  color: rgba(255, 244, 231, 0.45);
+}
+
+.paper-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(253, 248, 242, 0.96)),
+    var(--page-cream);
+  border: 1px solid rgba(82, 53, 32, 0.08);
+  box-shadow: var(--shadow-soft);
+}
+
+.double-frame {
+  position: relative;
+}
+
+.double-frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid currentColor;
+  opacity: 0.18;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.wood-surface {
+  background:
+    linear-gradient(180deg, rgba(17, 10, 6, 0.2), rgba(17, 10, 6, 0.35)),
+    repeating-linear-gradient(
+      180deg,
+      #714527 0 74px,
+      #7f4f2e 74px 76px,
+      #60391f 76px 152px
+    );
+}
+
+.chalk-surface {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.08), transparent 22%),
+    radial-gradient(circle at 85% 8%, rgba(255, 255, 255, 0.06), transparent 18%),
+    linear-gradient(180deg, #1a1a1a, #111);
+}
+
+.texture-soft {
+  background:
+    radial-gradient(circle at top left, rgba(201, 160, 93, 0.08), transparent 28%),
+    linear-gradient(180deg, #fffdf9 0%, #f8f1e8 100%);
+}
+
+.hero-overlay {
+  background:
+    radial-gradient(circle at center, rgba(24, 12, 7, 0.15), rgba(24, 12, 7, 0.72)),
+    linear-gradient(180deg, rgba(10, 8, 6, 0.78) 0%, rgba(10, 8, 6, 0.35) 24%, rgba(10, 8, 6, 0.82) 100%);
+}
+
+.framed-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3.4rem;
+  padding: 0.85rem 1.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.framed-button::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid currentColor;
+  border-radius: inherit;
+  opacity: 0.18;
+}
+
+.framed-button:hover {
+  transform: translateY(-2px);
+}
+
+.framed-button[data-tone="dark"] {
+  border-color: rgba(45, 31, 24, 0.16);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--page-brown);
+}
+
+.framed-button[data-tone="dark"]::after {
+  opacity: 0.14;
+}
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.985);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 1, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 1, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.js-reveal .reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.hero-rise {
+  animation: hero-rise 900ms cubic-bezier(0.2, 1, 0.2, 1) both;
+}
+
+.hero-fade {
+  animation: hero-fade 1200ms ease both;
+}
+
+.float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.brand-seal {
+  clip-path: polygon(18% 0, 82% 0, 100% 24%, 100% 76%, 82% 100%, 18% 100%, 0 76%, 0 24%);
+}
+
+.eyebrow-dash::before,
+.eyebrow-dash::after {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.signature-marquee {
+  animation-name: signature-marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes signature-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ─── Per-restaurant theme tokens ────────────────────────────────────────── */
+/*
+ * These variables are scoped to [data-theme="..."] wrappers applied by the
+ * store layout. The marketing site does not use these — it uses the global
+ * --page-* tokens above.
+ */
+
+[data-theme="warm"] {
+  --theme-bg:          #f7f0e7;
+  --theme-bg-surface:  #fffaf4;
+  --theme-fg:          #241813;
+  --theme-muted:       #7a6557;
+  --theme-accent:      #c9a05d;
+  --theme-accent-deep: #8d6135;
+  --theme-border:      rgba(82, 53, 32, 0.10);
+  --theme-header-bg:   rgba(18, 13, 10, 0.95);
+  --theme-header-fg:   #ffffff;
+  --theme-pill-bg:     rgba(201, 160, 93, 0.14);
+  --theme-pill-fg:     #7a5228;
+}
+
+[data-theme="forest"] {
+  --theme-bg:          #f0f6ee;
+  --theme-bg-surface:  #f8fbf7;
+  --theme-fg:          #1a2b1d;
+  --theme-muted:       #5a7060;
+  --theme-accent:      #5a8f65;
+  --theme-accent-deep: #3d6645;
+  --theme-border:      rgba(26, 43, 29, 0.10);
+  --theme-header-bg:   rgba(26, 43, 29, 0.95);
+  --theme-header-fg:   #ffffff;
+  --theme-pill-bg:     rgba(90, 143, 101, 0.14);
+  --theme-pill-fg:     #2e5235;
+}
+
+[data-theme="slate"] {
+  --theme-bg:          #111111;
+  --theme-bg-surface:  #1a1a1a;
+  --theme-fg:          #f0ece6;
+  --theme-muted:       #999999;
+  --theme-accent:      #d4b896;
+  --theme-accent-deep: #b8916a;
+  --theme-border:      rgba(255, 255, 255, 0.09);
+  --theme-header-bg:   rgba(8, 8, 8, 0.97);
+  --theme-header-fg:   #ffffff;
+  --theme-pill-bg:     rgba(212, 184, 150, 0.12);
+  --theme-pill-fg:     #c9a87a;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

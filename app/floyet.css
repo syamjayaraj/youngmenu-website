@@ -1,0 +1,338 @@
+/* ------------------------------------------------------------------
+   Floyet design language — glass layer for youngmenu.com
+   Loaded after globals.css. Shared values mirror @floyet/ui
+   (floyet-ui/src/web/tokens.css). Product accent: YoungMenu tangerine.
+   ------------------------------------------------------------------ */
+
+:root {
+  --fl-accent: #e8552c;
+  --fl-accent-text: #c2401a;
+  --fl-accent-deep: #c9441f;
+  --fl-accent-soft: #fbe3da;
+  --fl-tint-a: #ffb48f;
+  --fl-tint-b: #bfe6d2;
+  --fl-tint-c: #ffd9a8;
+  --fl-glass-fill: rgb(255 255 255 / 0.58);
+  --fl-glass-fill-strong: rgb(255 255 255 / 0.84);
+  --fl-glass-border: rgb(255 255 255 / 0.75);
+  --fl-glass-highlight: rgb(255 255 255 / 0.9);
+  --fl-glass-shadow: 0 10px 30px rgb(20 26 32 / 0.08);
+  --fl-radius-xl: 28px;
+  --fl-radius-lg: 22px;
+}
+
+/* Tinted ground: three soft blobs fixed behind everything. */
+body {
+  position: relative;
+  isolation: isolate;
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(90px);
+  opacity: 0.6;
+}
+body::before {
+  top: -220px;
+  left: 6%;
+  width: 640px;
+  height: 640px;
+  background: var(--fl-tint-a);
+}
+body::after {
+  top: 38%;
+  right: -220px;
+  width: 600px;
+  height: 600px;
+  background: var(--fl-tint-b);
+}
+
+.fl-glass {
+  background: var(--fl-glass-fill);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid var(--fl-glass-border);
+  box-shadow: inset 0 1px 0 var(--fl-glass-highlight), var(--fl-glass-shadow);
+}
+
+/* ---- Header: floating glass pill -------------------------------- */
+.site-header {
+  top: 12px;
+  border-bottom: 0;
+  background: transparent;
+}
+.site-header .wrap {
+  min-height: 64px;
+  padding-block: 6px;
+  border-radius: 999px;
+  background: var(--fl-glass-fill);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid var(--fl-glass-border);
+  box-shadow: inset 0 1px 0 var(--fl-glass-highlight), var(--fl-glass-shadow);
+}
+.site-header[data-solid="true"] {
+  background: transparent;
+  border-color: transparent;
+}
+.site-header[data-solid="true"] .wrap {
+  background: var(--fl-glass-fill-strong);
+}
+.site-header nav a[aria-current] {
+  color: var(--fl-accent-text);
+}
+
+/* ---- Buttons ----------------------------------------------------- */
+.button,
+.store {
+  min-height: 52px;
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.button:hover {
+  background: #2a333c;
+}
+.button-quiet {
+  border-color: var(--fl-glass-border);
+  background: var(--fl-glass-fill);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: var(--ink);
+}
+.button-quiet:hover {
+  background: var(--fl-glass-fill-strong);
+}
+.hero .button.button-ink,
+.closing .button,
+.plan-main .button {
+  border-color: var(--fl-accent);
+  background: var(--fl-accent);
+  color: #fff;
+}
+.hero .button.button-ink:hover,
+.closing .button:hover,
+.plan-main .button:hover {
+  background: var(--fl-accent-deep);
+}
+
+/* ---- Hero: light, tinted, glass — no dark opener ------------------ */
+.hero {
+  padding-block: 136px 72px;
+  background: transparent;
+}
+.hero h1 {
+  color: var(--ink);
+  letter-spacing: -0.04em;
+}
+.hero-text .copy {
+  color: var(--text);
+}
+.tag {
+  color: var(--fl-accent-text);
+  background: var(--fl-glass-fill);
+  border: 1px solid var(--fl-glass-border);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+.tag::before {
+  display: none;
+}
+.points,
+.points li {
+  color: var(--text);
+}
+.points .glyph {
+  color: var(--fl-accent-text);
+}
+.hero .button-quiet {
+  color: var(--ink);
+  border-color: var(--fl-glass-border);
+  background: var(--fl-glass-fill);
+}
+.hero .button-quiet:hover {
+  background: var(--fl-glass-fill-strong);
+}
+.hero-strip {
+  background: var(--fl-glass-fill);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid var(--fl-glass-border);
+  border-radius: var(--fl-radius-xl);
+  box-shadow: inset 0 1px 0 var(--fl-glass-highlight), var(--fl-glass-shadow);
+}
+
+/* ---- Cards: one glass material everywhere ------------------------- */
+.tile,
+.plan,
+.chip-card,
+.sheet,
+.segmented,
+.cards > *,
+.quotes > *,
+.faq details,
+.finder,
+.tickets,
+.post-image,
+.contact .details,
+.contact .form,
+.feature-group,
+.article-image {
+  background: var(--fl-glass-fill);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid var(--fl-glass-border);
+  box-shadow: inset 0 1px 0 var(--fl-glass-highlight), var(--fl-glass-shadow);
+}
+.tile,
+.plan,
+.feature-group {
+  border-radius: var(--fl-radius-xl);
+}
+.chip-card,
+.cards > *,
+.quotes > *,
+.faq details {
+  border-radius: var(--fl-radius-lg);
+}
+.tile-dark,
+.plan-main,
+.night,
+.slab-dark {
+  background: var(--dark);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: rgb(255 255 255 / 0.08);
+  box-shadow: 0 10px 30px rgb(20 26 32 / 0.18);
+  color: #fff;
+}
+.plan-main {
+  color: #c9cfd6;
+}
+
+/* ---- Marks & small things --------------------------------------- */
+.label {
+  color: var(--fl-accent-text);
+}
+.segmented [aria-pressed="true"],
+.segmented .is-active {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---- Footer ------------------------------------------------------ */
+.site-footer {
+  border-top: 0;
+  background: transparent;
+}
+.site-footer .wrap {
+  padding: 48px 40px;
+  border-radius: var(--fl-radius-xl);
+  background: var(--fl-glass-fill);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid var(--fl-glass-border);
+  box-shadow: inset 0 1px 0 var(--fl-glass-highlight), var(--fl-glass-shadow);
+}
+
+/* ---- Accessibility: respect reduced transparency ------------------ */
+@media (prefers-reduced-transparency: reduce) {
+  body::before,
+  body::after {
+    display: none;
+  }
+  .site-header .wrap,
+  .site-footer .wrap,
+  .tile,
+  .plan,
+  .chip-card,
+  .sheet,
+  .segmented,
+  .cards > *,
+  .quotes > *,
+  .faq details,
+  .hero-strip,
+  .button-quiet,
+  .tag {
+    background: var(--card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: var(--line);
+  }
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    top: 8px;
+  }
+  .site-footer .wrap {
+    padding: 32px 24px;
+  }
+}
+
+/* ---- Header: the hero is light now, so no "over dark hero" variant --- */
+.site-header .wrap {
+  height: 64px;
+  width: calc(100% - 24px);
+}
+.site-header nav {
+  border: 0;
+  background: transparent;
+}
+.site-header nav a[aria-current] {
+  background: var(--fl-accent-soft);
+  color: var(--fl-accent-text);
+}
+.site:has(.hero) .site-header[data-solid="false"] {
+  color: var(--ink);
+}
+.site:has(.hero) .site-header[data-solid="false"] nav {
+  border-color: transparent;
+  background: transparent;
+}
+.site:has(.hero) .site-header[data-solid="false"] nav a {
+  color: var(--text);
+}
+.site:has(.hero) .site-header[data-solid="false"] nav a:hover {
+  color: var(--ink);
+}
+.site:has(.hero) .site-header[data-solid="false"] nav a[aria-current] {
+  background: var(--fl-accent-soft);
+  color: var(--fl-accent-text);
+}
+.site:has(.hero) .site-header[data-solid="false"] .button {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (max-width: 920px) {
+  /* Mobile menu drops out of the pill as its own glass sheet. */
+  .site-header nav {
+    top: calc(100% + 8px);
+    right: 12px;
+    left: 12px;
+    border-radius: var(--fl-radius-lg);
+    border: 1px solid var(--fl-glass-border);
+    background: var(--fl-glass-fill-strong);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    backdrop-filter: blur(28px) saturate(170%);
+    box-shadow: var(--fl-glass-shadow);
+    padding: 8px 20px 16px;
+  }
+  .site-header nav a {
+    border-bottom-color: var(--line);
+  }
+}
+
+.faq details {
+  padding-inline: 20px;
+  border-bottom: 0;
+}
+.faq details + details {
+  margin-top: 8px;
+}
+

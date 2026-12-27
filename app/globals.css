@@ -4,17 +4,17 @@
    ground, and keeps amber for the main action and small marks. */
 
 :root {
-  --page: #f7f0e7;
-  --ink: #241813;
-  --card: #fffdf9;
-  --text: #715b4b;
-  --quiet: #7a6557;
-  --line: rgb(54 34 22 / 0.12);
-  --dark: #241813;
-  --mark: #c9a05d;
+  --page: #F2EEE8;
+  --ink: #141A20;
+  --card: #FFFFFF;
+  --text: #2E363E;
+  --quiet: #5B6670;
+  --line: #E3DED6;
+  --dark: #141A20;
+  --mark: #E8552C;
   --side: clamp(20px, 4vw, 32px);
   --space: clamp(72px, 7.8vw, 112px);
-  --lift: 0 1px 2px rgb(45 31 24 / 0.06), 0 24px 48px -14px rgb(45 31 24 / 0.2);
+  --lift: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 10px 30px rgb(20 26 32 / 0.08);
   --land: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -151,7 +151,7 @@ button {
 
 .label {
   margin-bottom: 12px;
-  color: #8d6135;
+  color: #C2401A;
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.5;
@@ -320,7 +320,7 @@ button {
 }
 
 .button:hover {
-  background: #3f2c22;
+  background: #2A333C;
 }
 
 .button-arrow {
@@ -347,7 +347,7 @@ button {
 }
 
 .button-quiet {
-  border-color: rgb(45 31 24 / 0.14);
+  border-color: rgb(20 26 32 / 0.14);
   background: var(--card);
   color: var(--ink);
 }
@@ -375,8 +375,8 @@ button {
 }
 
 :is(.hero, .closing) .button:not(.button-quiet):hover {
-  border-color: #d4aa6a;
-  background: #d4aa6a;
+  border-color: #FF9A78;
+  background: #FF9A78;
 }
 
 :is(.hero, .closing) .button-arrow span {
@@ -405,16 +405,16 @@ button {
   gap: 12px;
   min-height: 58px;
   padding: 9px 16px;
-  border-color: #13110f;
+  border-color: #0F1114;
   border-radius: 14px;
-  background: #13110f;
+  background: #0F1114;
   font-size: 1rem;
   letter-spacing: -0.02em;
   text-align: left;
 }
 
 .store:hover {
-  background: #3a281e;
+  background: #242B33;
 }
 
 .store small {
@@ -552,7 +552,7 @@ button {
 }
 
 .site-header nav a[aria-current] {
-  background: #f3eadf;
+  background: #FBE3DA;
   color: var(--ink);
 }
 
@@ -571,7 +571,7 @@ button {
 }
 
 .site:has(.hero) .site-header[data-solid="false"] nav a {
-  color: #ddd0c2;
+  color: #C9CFD6;
 }
 
 .site:has(.hero) .site-header[data-solid="false"] nav a:hover {
@@ -598,12 +598,12 @@ button {
   padding-block: 120px 88px;
   /* Measured from the bottom, so the light part always starts at the strip. */
   background: linear-gradient(
-    #1a1512,
-    #2d1f18 calc(100% - var(--strip) - 260px),
-    #4f3a2e calc(100% - var(--strip) - 84px),
-    #8a705c calc(100% - var(--strip) - 40px),
-    #c4ae98 calc(100% - var(--strip)),
-    #e6d8c7 calc(100% - var(--strip) * 0.55),
+    #0F1114,
+    #141A20 calc(100% - var(--strip) - 260px),
+    #2A333C calc(100% - var(--strip) - 84px),
+    #7A848D calc(100% - var(--strip) - 40px),
+    #E3DED6 calc(100% - var(--strip)),
+    #EDE8E1 calc(100% - var(--strip) * 0.55),
     var(--page)
   );
 }
@@ -626,7 +626,7 @@ button {
 .hero-text .copy {
   max-width: 36rem;
   margin-block: 22px 32px;
-  color: #d8cabb;
+  color: #C9CFD6;
   font-size: 1.125rem;
 }
 
@@ -639,7 +639,7 @@ button {
   border: 1px solid rgb(255 255 255 / 0.15);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.06);
-  color: #eadfd3;
+  color: #E3DED6;
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.35;
@@ -658,7 +658,7 @@ button {
   flex-wrap: wrap;
   gap: 10px 26px;
   margin-top: 36px;
-  color: #e6dacd;
+  color: #E3DED6;
   font-size: 0.875rem;
 }
 
@@ -679,7 +679,7 @@ button {
   align-items: center;
   justify-content: space-between;
   margin-top: 88px;
-  color: #2d1f18;
+  color: #141A20;
 }
 
 .hero-strip > p {
@@ -705,18 +705,18 @@ button {
 }
 
 .slab-light {
-  background: linear-gradient(135deg, #fffaf4, #ecd3a6);
+  background: linear-gradient(135deg, #FFFFFF, #FFC9AE);
   box-shadow:
     inset 0 1px #fff,
-    0 30px 60px -20px rgb(45 31 24 / 0.6);
+    0 30px 60px -20px rgb(20 26 32 / 0.6);
 }
 
 .slab-dark {
   height: 250px;
-  background: linear-gradient(135deg, #6a4d39, #2d1f18);
+  background: linear-gradient(135deg, #2A333C, #141A20);
   box-shadow:
     inset 0 1px rgb(255 255 255 / 0.12),
-    0 24px 48px -18px rgb(45 31 24 / 0.6);
+    0 24px 48px -18px rgb(20 26 32 / 0.6);
   color: #fff;
 }
 
@@ -804,7 +804,7 @@ button {
   gap: 14px;
   align-items: center;
   padding: 12px 20px 12px 14px;
-  border: 1px solid rgb(45 31 24 / 0.06);
+  border: 1px solid rgb(20 26 32 / 0.06);
   border-radius: 20px;
   background: var(--card);
   box-shadow: var(--lift);
@@ -830,13 +830,13 @@ button {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: #f3eadf;
+  background: #FBE3DA;
   color: var(--ink);
 }
 
 .dial circle {
   fill: none;
-  stroke: #f0e4d6;
+  stroke: #EFEAE3;
   stroke-width: 5;
 }
 
@@ -857,8 +857,8 @@ button {
 .art-phone .phone {
   height: calc(100% - 12px);
   box-shadow:
-    0 0 0 1px #5f4a3d,
-    0 30px 60px -20px rgb(45 31 24 / 0.6);
+    0 0 0 1px #2A333C,
+    0 30px 60px -20px rgb(20 26 32 / 0.6);
 }
 
 .note-left,
@@ -955,9 +955,9 @@ button {
   box-sizing: content-box;
   aspect-ratio: 540 / 1170;
   overflow: hidden;
-  border: 6px solid #13110f;
+  border: 6px solid #0F1114;
   border-radius: 38px;
-  background: #13110f;
+  background: #0F1114;
   box-shadow: var(--lift);
 }
 
@@ -1056,7 +1056,7 @@ button {
 .sheet {
   position: absolute;
   padding: 24px;
-  border: 1px solid rgb(45 31 24 / 0.06);
+  border: 1px solid rgb(20 26 32 / 0.06);
   border-radius: 20px;
   background: var(--card);
   box-shadow: var(--lift);
@@ -1081,7 +1081,7 @@ button {
 }
 
 .sheet-chart .rule {
-  stroke: rgb(45 31 24 / 0.08);
+  stroke: rgb(20 26 32 / 0.08);
 }
 
 .sheet-chart .mark {
@@ -1128,7 +1128,7 @@ button {
   align-items: center;
   padding: 9px 12px;
   border-radius: 12px;
-  background: #f8f1e8;
+  background: #F6F3EE;
   font-size: 0.875rem;
 }
 
@@ -1138,7 +1138,7 @@ button {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: #ecdfcf;
+  background: #EFEAE3;
   font-size: 0.8125rem;
   font-style: normal;
   font-weight: 600;
@@ -1171,7 +1171,7 @@ button {
   padding: 36px;
   border: 1px solid var(--line);
   border-radius: 32px;
-  background: linear-gradient(#fff, #f5ede4);
+  background: linear-gradient(#fff, #EFEAE3);
 }
 
 .tile > :is(h2, h3),
@@ -1213,7 +1213,7 @@ button {
 .chat p:nth-child(2) {
   justify-self: end;
   border-radius: 18px 18px 5px;
-  background: #2d1f18;
+  background: #141A20;
   color: #fff;
 }
 
@@ -1331,7 +1331,7 @@ button {
 
 .swap {
   padding: 20px;
-  background: radial-gradient(rgb(45 31 24 / 0.16) 1.1px, transparent 1.2px) 0 0 /
+  background: radial-gradient(rgb(20 26 32 / 0.16) 1.1px, transparent 1.2px) 0 0 /
     14px 14px;
 }
 
@@ -1382,8 +1382,8 @@ button {
   width: 214px;
   padding: 24px;
   border-radius: 24px;
-  background: #2d1f18;
-  color: #d8cabb;
+  background: #141A20;
+  color: #C9CFD6;
   font-size: 0.9375rem;
   text-decoration: none;
 }
@@ -1431,7 +1431,7 @@ button {
   width: 100%;
   height: 100%;
   padding: 28px;
-  border: 1px solid rgb(45 31 24 / 0.06);
+  border: 1px solid rgb(20 26 32 / 0.06);
   border-radius: 28px;
   background: var(--page);
   text-align: left;
@@ -1441,7 +1441,7 @@ button {
 }
 
 .modules button:hover {
-  border-color: rgb(45 31 24 / 0.3);
+  border-color: rgb(20 26 32 / 0.3);
 }
 
 .modules button[aria-pressed="true"] {
@@ -1457,7 +1457,7 @@ button {
   height: 40px;
   margin-bottom: 22px;
   border-radius: 12px;
-  background: #2d1f18;
+  background: #141A20;
   color: #fff;
   transition: color 0.3s ease;
 }
@@ -1491,7 +1491,7 @@ button {
 .modules-phone .phone {
   width: 268px;
   box-shadow:
-    0 0 0 20px rgb(45 31 24 / 0.03),
+    0 0 0 20px rgb(20 26 32 / 0.03),
     var(--lift);
 }
 
@@ -1521,7 +1521,7 @@ button {
   padding: clamp(32px, 6vw, 88px) clamp(24px, 5vw, 72px);
   border-radius: 32px;
   background: var(--dark);
-  color: #cdbdad;
+  color: #C9CFD6;
 }
 
 .night :is(h2, h3, a) {
@@ -1635,7 +1635,7 @@ button {
   bottom: 9%;
   left: 10%;
   border-color: rgb(255 255 255 / 0.2);
-  background: #3a281e;
+  background: #242B33;
   color: #fff;
 }
 
@@ -1706,7 +1706,7 @@ button {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #f0e4d6;
+  background: #EFEAE3;
   color: var(--ink);
   font-style: normal;
   font-weight: 600;
@@ -1767,7 +1767,7 @@ fieldset {
 
 .plan-main {
   background: var(--dark);
-  color: #cdbdad;
+  color: #C9CFD6;
 }
 
 .plan-main :is(.plan-name, .plan-price, li) {
@@ -1781,11 +1781,11 @@ fieldset {
 }
 
 .plan-main .button:hover {
-  background: #d4aa6a;
+  background: #FF9A78;
 }
 
 .plan-main .checks svg {
-  background: #3f2c22;
+  background: #2A333C;
   color: var(--mark);
 }
 
@@ -1931,7 +1931,7 @@ fieldset {
   overflow: hidden;
   padding: clamp(56px, 7vw, 100px) 24px;
   border-radius: 32px;
-  background: linear-gradient(160deg, #4b382d, #241813 60%);
+  background: linear-gradient(160deg, #2A333C, #141A20 60%);
   box-shadow: var(--lift);
   text-align: center;
 }
@@ -1952,7 +1952,7 @@ fieldset {
 .closing .copy {
   max-width: 34rem;
   margin-block: 18px 32px;
-  color: #d8cabb;
+  color: #C9CFD6;
 }
 
 .closing .actions {
@@ -2125,7 +2125,7 @@ fieldset {
 .form :is(input:not(.sr-only), textarea) {
   width: 100%;
   padding: 13px 16px;
-  border: 1px solid #a08a79;
+  border: 1px solid #7A848D;
   border-radius: 12px;
   background: var(--card);
   color: var(--ink);
@@ -2182,7 +2182,7 @@ fieldset {
 .post-image {
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: linear-gradient(135deg, #4b382d, #241813);
+  background: linear-gradient(135deg, #2A333C, #141A20);
 }
 
 .post-image img {
@@ -2402,7 +2402,7 @@ time,
   justify-self: end;
   padding: clamp(24px, 3vw, 36px);
   border-radius: 28px;
-  background: linear-gradient(135deg, #fffaf4, #f3e2c4);
+  background: linear-gradient(135deg, #FFFFFF, #FFD9A8);
   box-shadow: 0 30px 60px -20px rgb(19 17 15 / 0.6);
   color: var(--text);
 }
@@ -2421,7 +2421,7 @@ time,
 .finder input {
   width: 100%;
   padding: 14px 16px;
-  border: 1px solid #a08a79;
+  border: 1px solid #7A848D;
   border-radius: 14px;
   background: var(--card);
   color: var(--ink);

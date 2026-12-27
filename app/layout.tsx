@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./floyet.css";
 
 // Kept in the repository so a build never depends on reaching Google Fonts.
 const bodyFont = localFont({

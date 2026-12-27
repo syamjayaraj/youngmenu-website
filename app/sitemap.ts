@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getBlogPosts } from "@/app/lib/blog";
+import { getAllStoreSubdomains } from "@/app/lib/cms-restaurants";
 
 const BASE_URL = (process.env.SITE_URL ?? "https://youngmenu.com").replace(
   /\/+$/,
@@ -8,7 +9,10 @@ const BASE_URL = (process.env.SITE_URL ?? "https://youngmenu.com").replace(
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
-  const posts = await getBlogPosts();
+  const [posts, stores] = await Promise.all([
+    getBlogPosts(),
+    getAllStoreSubdomains().catch(() => [] as string[]),
+  ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -76,5 +80,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...blogRoutes];
+  const storeRoutes: MetadataRoute.Sitemap = stores.flatMap((slug) => [
+    { url: `${BASE_URL}/store/${slug}`, lastModified, changeFrequency: "daily", priority: 0.8 },
+    { url: `${BASE_URL}/store/${slug}/menu`, lastModified, changeFrequency: "daily", priority: 0.7 },
+    { url: `${BASE_URL}/store/${slug}/order`, lastModified, changeFrequency: "daily", priority: 0.7 },
+  ]);
+
+  return [...staticRoutes, ...blogRoutes, ...storeRoutes];
 }
